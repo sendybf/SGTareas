@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Tareas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-tasks"></i>
+                    <h1>SGTareas</h1>
+                </div>
+                <nav class="nav">
+                    <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                        <i class="fas fa-chart-dashboard"></i> Dashboard
+                    </a>
+                    <a href="#tareas" class="nav-link" data-section="tareas">
+                        <i class="fas fa-list-check"></i> Tareas
+                    </a>
+                    <a href="#proyectos" class="nav-link" data-section="proyectos">
+                        <i class="fas fa-folder-open"></i> Proyectos
+                    </a>
+                    <a href="#usuarios" class="nav-link" data-section="usuarios">
+                        <i class="fas fa-users"></i> Usuarios
+                    </a>
+                </nav>
+                <div class="user-menu">
+                    <div class="user-info">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="current-user">Administrador</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-dashboard"></i> Dashboard</h2>
+                    <p>Resumen general del sistema</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-tareas">0</h3>
+                            <p>Total Tareas</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="tareas-completadas">0</h3>
+                            <p>Completadas</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="tareas-progreso">0</h3>
+                            <p>En Progreso</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="tareas-pendientes">0</h3>
+                            <p>Pendientes</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="progress-section">
+                    <h3>Progreso General</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progreso-general" style="width: 0%"></div>
+                    </div>
+                    <span class="progress-text" id="progreso-texto">0%</span>
+                </div>
+
+                <!-- Alerts -->
+                <div class="alerts-section" id="alerts-section">
+                    <h3><i class="fas fa-bell"></i> Alertas</h3>
+                    <div id="alerts-list">
+                        <!-- Alertas dinámicas -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tareas Section -->
+            <section id="tareas" class="section">
+                <div class="section-header">
+                    <h2><i class="fas fa-list-check"></i> Gestión de Tareas</h2>
+                    <button class="btn btn-primary" data-modal="modal-tarea">
+                        <i class="fas fa-plus"></i> Nueva Tarea
+                    </button>
+                </div>
+
+                <!-- Filtros -->
+                <div class="filters">
+                    <select id="filtro-estado">
+                        <option value="">Todos los estados</option>
+                        <option value="Pendiente">Pendiente</option>
+                        <option value="En Progreso">En Progreso</option>
+                        <option value="Finalizada">Finalizada</option>
+                    </select>
+                    <select id="filtro-responsable">
+                        <option value="">Todos los responsables</option>
+                    </select>
+                    <input type="text" id="buscar-tarea" placeholder="Buscar tareas...">
+                </div>
+
+                <!-- Lista de Tareas -->
+                <div class="tareas-grid" id="tareas-list">
+                    <!-- Tareas dinámicas -->
+                </div>
+            </section>
+
+            <!-- Proyectos Section -->
+            <section id="proyectos" class="section">
+                <div class="section-header">
+                    <h2><i class="fas fa-folder-open"></i> Gestión de Proyectos</h2>
+                    <button class="btn btn-primary" data-modal="modal-proyecto">
+                        <i class="fas fa-plus"></i> Nuevo Proyecto
+                    </button>
+                </div>
+
+                <div class="proyectos-grid" id="proyectos-list">
+                    <!-- Proyectos dinámicos -->
+                </div>
+            </section>
+
+            <!-- Usuarios Section -->
+            <section id="usuarios" class="section">
+                <div class="section-header">
+                    <h2><i class="fas fa-users"></i> Gestión de Usuarios</h2>
+                    <button class="btn btn-primary" data-modal="modal-usuario">
+                        <i class="fas fa-plus"></i> Nuevo Usuario
+                    </button>
+                </div>
+
+                <div class="usuarios-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Correo</th>
+                                <th>Rol</th>
+                                <th>Tareas Asignadas</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usuarios-tbody">
+                            <!-- Usuarios dinámicos -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal Nueva Tarea -->
+    <div id="modal-tarea" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus"></i> Nueva Tarea</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="form-nueva-tarea">
+                <div class="form-group">
+                    <label for="titulo">Título *</label>
+                    <input type="text" name="titulo" id="titulo" required>
+                </div>
+                <div class="form-group">
+                    <label for="descripcion">Descripción</label>
+                    <textarea name="descripcion" id="descripcion" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="fechaLimite">Fecha Límite *</label>
+                    <input type="date" name="fechaLimite" id="fechaLimite" required>
+                </div>
+                <div class="form-group">
+                    <label for="responsable">Responsable *</label>
+                    <select name="responsable" id="responsable-tarea" required>
+                        <option value="">Seleccionar responsable</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="proyecto">Proyecto (Opcional)</label>
+                    <select name="proyecto" id="proyecto-tarea">
+                        <option value="">Sin proyecto</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Crear Tarea</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Nuevo Proyecto -->
+    <div id="modal-proyecto" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-folder-plus"></i> Nuevo Proyecto</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="form-nuevo-proyecto">
+                <div class="form-group">
+                    <label for="nombre">Nombre *</label>
+                    <input type="text" name="nombre" id="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="descripcion">Descripción</label>
+                    <textarea name="descripcion" id="descripcion" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Crear Proyecto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Nuevo Usuario -->
+    <div id="modal-usuario" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> Nuevo Usuario</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="form-nuevo-usuario">
+                <div class="form-group">
+                    <label for="nombre">Nombre *</label>
+                    <input type="text" name="nombre" id="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="correo">Correo *</label>
+                    <input type="email" name="correo" id="correo" required>
+                </div>
+                <div class="form-group">
+                    <label for="rol">Rol *</label>
+                    <select name="rol" id="rol" required>
+                        <option value="">Seleccionar rol</option>
+                        <option value="Usuario">Usuario</option>
+                        <option value="Administrador">Administrador</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Crear Usuario</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+</body>
+</html>
